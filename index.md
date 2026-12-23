@@ -2,13 +2,11 @@
 title: Bugzilla
 ---
 
-Starting from about 2009, we have used a locally hosted [Bugzilla](http://www.bugzilla.org) instance as our “issue tracker” to maintain and distribute to-do lists and supports the follow-up communication between developers and users. Since about 2016 we moved on to [GitHub](https://github.com/fieldtrip) for project management and issue tracking. Although we have kept the bugzilla server online up to 2024, continued maintenance and keeping it further online was not possible due to resource limitations and security concerns.
+FieldTrip development began around 2004. From 2009 onward, we used a locally hosted [Bugzilla](http://www.bugzilla.org) instance to track to-do lists and follow-up discussions between developers and users. In 2016, we moved project management and issue tracking to [GitHub](https://github.com/fieldtrip). We kept the Bugzilla server online until 2024, when resource limitations and security concerns forced us to retire it.
 
-The bugs from our original bugzilla server have been archived and can be accessed here.
+The bugs from that server are now archived here as a static website. You can browse [all bugs](/all) or filter them by status, resolution, or component.
 
-You can look through [all bugs](/all) or search for bugs with a specific status or resolution, or for bugs that relate to a certain component.
-
-On the main website you can find more information about the [FieldTrip development](https://www.fieldtriptoolbox.org/development). If you are curious how we exported the bugs from bugzilla, please look at the corresponding [GitHub repository](https://github.com/fieldtrip/bugzilla).  
+For more information about [FieldTrip development](https://www.fieldtriptoolbox.org/development), visit the main website. To see how these bugs were exported from Bugzilla, check out the corresponding [GitHub repository](https://github.com/fieldtrip/bugzilla).
 
 ## Status
 
