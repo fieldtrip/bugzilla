@@ -1,54 +1,48 @@
-# FieldTrip Bugzilla
+# FieldTrip Bugzilla archive
 
-Starting from about 2009, we have used a locally hosted Bugzilla instance as
-our “issue tracker” to maintain and distribute to-do lists and supports the
-follow-up communication between developers and users. Since about 2016 we
-moved on to GitHub for project management and issue tracking. Although we
-have kept the bugzilla server online up to 2024, keeping it further online
-was not possible due to resource limitations and security concerns.
+This repository contains a static archive of the former FieldTrip Bugzilla issue tracker.
 
-The bugs from our original bugzilla server have been archived here in the
-form of a static Jekyll website.
+FieldTrip used a locally hosted Bugzilla instance (from around 2009) for bug reports and follow-up discussion between users and developers. Around 2016, issue tracking moved to GitHub. The Bugzilla server stayed online until 2024, when it was retired for resource and security reasons.
 
-This website is meant to be compiled into HTML using Jekyll, and served on
-an Apache http server with redirections enabled. The `.htaccess` redirects
-from the URLs of the original bugzilla server to the corresponding static
-pages.
+The archived bugs are published as a static Jekyll site, with legacy Bugzilla URLs redirected by Apache rules in [`.htaccess`](.htaccess).
 
-# Making a static copy of bugzilla
+## Repository layout
 
-First I downloaded all bugs in xml format.
+- [`bug/`](/bug): per-bug landing pages (`1.md`, `2.md`, ...) that render data from `_data/bug`
+- [`_data/bug/*.yml`](_data/bug): one YAML file per bug (exported Bugzilla data)
+- [`_includes/`](/_includes) and [`_layouts/`](/_layouts): templates for bug pages and index/filter pages
+- [`status/`](/status), [`resolution/`](/resolution), [`component/`](/component), etc.: pre-generated filter pages
 
-    for i in {1..3476} ; do wget "http://bugzilla.fieldtriptoolbox.org/show_bug.cgi?ctype=xml&id=$i" -O ~/Desktop/bugzilla/xml/$i.xml ; done
+## Build locally
 
-As Jekyll cannot deal with data in xml files but can deal with ymland with json files,
-I converted the xml files into yml using <https://mikefarah.gitbook.io/yq>.
+```bash
+bundle config set path '.bundle'
+bundle install
+bundle exec jekyll serve --incremental --livereload
+```
 
-    for i in {1..3476} ; do yq -o yaml ~/Desktop/bugzilla/xml/$i.xml > $i.yml ; done
+The generated site is written to [`_site/`](/_site) when building with `bundle exec jekyll build`.
 
-Some of the bug reports contain file attachments in base64 encoding, which makes the
-yml files very large. As I don't want to have large files in my git repository, I
-wrote a bash script (again using yp) to copy the base64-encoded attachments to
-separate yml files, and to remove the attachment data field from each of the bugs.
-The bash script is in the `_code` directory and executed as follows.
+## How this archive was created
 
-    for i in {1..3476} ; do strip.sh ~/Desktop/bugzilla/xml/$i.xml ; done
+The original Bugzilla bugs were exported as XML, then converted to YAML for Jekyll:
 
-The combination of steps results in files like this
+```bash
+for i in {1..3476}; do
+  wget "http://bugzilla.fieldtriptoolbox.org/show_bug.cgi?ctype=xml&id=$i" -O xml/$i.xml
+done
 
-    xxx.xml               # for the original bug in xml format
-    xxx.yml               # for the original bug in yml format, no attachment data
-    xxx-attachment1.yml   # the yml for the 1st attachment
-    xxx-attachment2.yml   # the yml for the 2st attachment
+for i in {1..3476}; do
+  yq -o yaml xml/$i.xml > _data/bug/$i.yml
+done
+```
 
-Only the files `xxx.yml` should be committed to the git repository. The attachments
-need to be decoded and stored somewhere else, for example directly on the Apache http
-server, or on a webdav server.
+Some reports included base64-encoded attachments, which made the YAML files very large. [`_scripts/strip.sh`](/_scripts/strip.sh) extracts attachment records into separate `*-attachment*.yml` files and replaces the embedded attachment payload in the main bug YAML with `REMOVED`.
 
-# Bulding the static website
+```bash
+for i in {1..3476}; do
+  _scripts/strip.sh _data/bug/$i.yml
+done
+```
 
-The following command makes the html files and serves them locally.
-
-    bundle config set path '.bundle'
-    bundle install
-    bundle exec jekyll serve --incremental --livereload
+Only the main `*.yml` bug files are kept in this repository; extracted attachment payloads were stored outside Git.
