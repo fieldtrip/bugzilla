@@ -4,7 +4,7 @@ title: Terminology
 
 Back to the [main page](/).
 
-This page describes the various fields that are used to annotate and categorize bugs. The documentation here corresponds to bugzilla version 4.4.1 which was the last version we used. You can find the complete documentation on the [bugzilla website](https://www.bugzilla.org/docs/).
+This page describes the various fields that are used to annotate and categorize bugs. The documentation here corresponds to Bugzilla version 4.4.1 which was the last version we used. You can find the complete documentation on the [Bugzilla website](https://www.bugzilla.org/docs/).
 
 ## Status
 
@@ -36,7 +36,11 @@ A resolution has been performed, and it is awaiting verification by QA. From her
 
 ### VERIFIED
 
-QA has looked at the bug and the resolution and agrees that the appropriate resolution has been taken. This is the final status for bugs. See the [verified bugs](/status/verified).
+QA has looked at the bug and the resolution and agrees that the appropriate resolution has been taken. See the [verified bugs](/status/verified).
+
+### CLOSED
+
+The work on this bug has been completed and it needs no further follow-up. See the [closed bugs](/status/closed).
 
 ## Resolution
 
@@ -44,7 +48,7 @@ The Resolution field indicates what happened to this bug.
 
 Bugs that have the status UNCONFIRMED, CONFIRMED, ASSIGNED, IN_PROGRESS or REOPENED do not have a resolution yet.
 
-Bugs that have the status RESOLVED or VERIFIED have one of the following resolutions.
+Bugs that have the status RESOLVED, VERIFIED or CLOSED have one of the following resolutions.
 
 ### FIXED
 

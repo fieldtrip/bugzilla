@@ -6,7 +6,7 @@ The development of the [FieldTrip toolbox](https://www.fieldtriptoolbox.org) for
 
 The bugs from that server are now archived here as a static website. You can browse [all bugs](/all) or filter them by status, resolution, or component. The [terminology](/terminology) page explains the fields that are used to annotate and categorize bugs.
 
-For more information about [FieldTrip development](https://www.fieldtriptoolbox.org/development), visit the main website. To see how these bugs were exported from Bugzilla, check out the corresponding [GitHub repository](https://github.com/fieldtrip/bugzilla).
+For more information about [FieldTrip development](https://www.fieldtriptoolbox.org/development), visit the main website. To see how these bugs were exported from Bugzilla, check out the README in the corresponding [GitHub repository](https://github.com/fieldtrip/bugzilla).
 
 ## Status
 
