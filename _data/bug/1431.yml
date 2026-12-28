@@ -21,8 +21,8 @@ bugzilla:
     bug_status: ASSIGNED
     resolution:
     see_also:
-      - http://bugzilla.fcdonders.nl/show_bug.cgi?id=1734
-      - http://bugzilla.fcdonders.nl/show_bug.cgi?id=498
+      - https://bugzilla.fieldtriptoolbox.org/show_bug.cgi?id=1734
+      - https://bugzilla.fieldtriptoolbox.org/show_bug.cgi?id=498
     bug_file_loc:
     status_whiteboard:
     keywords:
@@ -74,7 +74,7 @@ bugzilla:
 
           if numel(val)==2
             % interpret this as a range specification like [minval maxval]
-            % see also http://bugzilla.fcdonders.nl/show_bug.cgi?id=1431
+            % see also https://bugzilla.fieldtriptoolbox.org/show_bug.cgi?id=1431
             sel = find(array>val(1) & array<val(2));
             indx(1) = sel(1);
             indx(2) = sel(end);
@@ -95,7 +95,7 @@ bugzilla:
           +content: johanna.zumer
           +@name: Johanna
         bug_when: 2012-07-04 17:44:58 +0200
-        thetext: "Hi Robert and Craig,\nHow about this slight addition to what Robert suggested (for this to be inserted into nearest.m)?\n\nif numel(val)==2\n  % interpret this as a range specification like [minval maxval]\n  % see also http://bugzilla.fcdonders.nl/show_bug.cgi?id=1431\n  intervaltol=eps;\n  sel = find(array>=val(1) & array<=val(2));\n  indx(1) = sel(1);\n  indx(2) = sel(end);  \n  if indx(1)>1 && abs(array(indx(1)-1)-val(1))<intervaltol\n    indx(1)=indx(1)-1;\n  end\n  if indx(2)<length(array) && abs(array(indx(2)+1)-val(2))<intervaltol\n    indx(2)=indx(2)+1;\n  end\n  return\nend\n\nThese two extra if-statements check if the value in array just below minval or the value in array just above maxval, are indeed within machine precision of the desired min/maxval, and if so, then use that instead.\n\nWithout this addition, I get:\n>> nearest(.1:.1:1.0,[.1 .3])\n\nans =\n\n     1     2\n\nBut with this addition I get:\n\n>> nearest(.1:.1:1.0,[.1 .3])\n\nans =\n\n     1     3\n\nwhich I think is the desired output.\n\nIn future, intervaltol can be changed to something other than eps, or user-specified cfg if needed.\n\nIf you are ok with this version, then I'll commit it, but then also make changes wherever nearest.m is called for the [minval maxval] pair. \n\nAlso, I will add these to test_nearest.m:\n\nassert(all(nearest(.1:.1:1.0,[.1 .3])==[1 3]))\nassert(all(nearest(.1:.1:1.0,[.11 .3])==[2 3]))\nassert(all(nearest(.1:.1:1.0,[.1 .29])==[1 2]))\nassert(all(nearest(.1:.1:1.0,[0 .3])==[1 3]))\nassert(all(nearest(.1:.1:1.0,[.11 .29])==[2 2]))\nassert(all(nearest(.1:.1:1.0,[-inf 1])==[1 10]))\nassert(all(nearest(.1:.1:1.0,[.79 inf])==[8 10]))\nassert(all(nearest(.1:.1:1.0,[.8 10])==[8 10]))\nassert(all(nearest(.1:.1:1.0,[-2 8])==[1 10]))\nassert(all(nearest(.1:.1:1.0,[.79 .99])==[8 9]))\nassert(all(nearest(.001:.001:.01,[.002 .003])==[2 3]))\nassert(all(nearest(.001:.001:.1,[0 1])==[1 100]))\n\n\nHowever, one final question that I asked in this bug already initially, but forgot to discuss with Robert today: what should happen when the [minval maxval] are both outside the range of array?  e.g.  nearest(.1:.1:1.0,[3 8]) ?  'nearest' before would have returned [10 10], but perhaps it should crash/error in an informative way telling the user they specified values outside the range in data."
+        thetext: "Hi Robert and Craig,\nHow about this slight addition to what Robert suggested (for this to be inserted into nearest.m)?\n\nif numel(val)==2\n  % interpret this as a range specification like [minval maxval]\n  % see also https://bugzilla.fieldtriptoolbox.org/show_bug.cgi?id=1431\n  intervaltol=eps;\n  sel = find(array>=val(1) & array<=val(2));\n  indx(1) = sel(1);\n  indx(2) = sel(end);  \n  if indx(1)>1 && abs(array(indx(1)-1)-val(1))<intervaltol\n    indx(1)=indx(1)-1;\n  end\n  if indx(2)<length(array) && abs(array(indx(2)+1)-val(2))<intervaltol\n    indx(2)=indx(2)+1;\n  end\n  return\nend\n\nThese two extra if-statements check if the value in array just below minval or the value in array just above maxval, are indeed within machine precision of the desired min/maxval, and if so, then use that instead.\n\nWithout this addition, I get:\n>> nearest(.1:.1:1.0,[.1 .3])\n\nans =\n\n     1     2\n\nBut with this addition I get:\n\n>> nearest(.1:.1:1.0,[.1 .3])\n\nans =\n\n     1     3\n\nwhich I think is the desired output.\n\nIn future, intervaltol can be changed to something other than eps, or user-specified cfg if needed.\n\nIf you are ok with this version, then I'll commit it, but then also make changes wherever nearest.m is called for the [minval maxval] pair. \n\nAlso, I will add these to test_nearest.m:\n\nassert(all(nearest(.1:.1:1.0,[.1 .3])==[1 3]))\nassert(all(nearest(.1:.1:1.0,[.11 .3])==[2 3]))\nassert(all(nearest(.1:.1:1.0,[.1 .29])==[1 2]))\nassert(all(nearest(.1:.1:1.0,[0 .3])==[1 3]))\nassert(all(nearest(.1:.1:1.0,[.11 .29])==[2 2]))\nassert(all(nearest(.1:.1:1.0,[-inf 1])==[1 10]))\nassert(all(nearest(.1:.1:1.0,[.79 inf])==[8 10]))\nassert(all(nearest(.1:.1:1.0,[.8 10])==[8 10]))\nassert(all(nearest(.1:.1:1.0,[-2 8])==[1 10]))\nassert(all(nearest(.1:.1:1.0,[.79 .99])==[8 9]))\nassert(all(nearest(.001:.001:.01,[.002 .003])==[2 3]))\nassert(all(nearest(.001:.001:.1,[0 1])==[1 100]))\n\n\nHowever, one final question that I asked in this bug already initially, but forgot to discuss with Robert today: what should happen when the [minval maxval] are both outside the range of array?  e.g.  nearest(.1:.1:1.0,[3 8]) ?  'nearest' before would have returned [10 10], but perhaps it should crash/error in an informative way telling the user they specified values outside the range in data."
       - +@isprivate: "0"
         commentid: "6719"
         comment_count: "5"
