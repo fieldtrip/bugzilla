@@ -4,9 +4,7 @@ title: Terminology
 
 Back to the [main page](/).
 
-This page describes the various fields that are used to annotate and categorize bugs.
-
-The documentation here corresponds to version 4.4.1 which was the last version we used. You can find the complete documentation on the [bugzilla website](https://www.bugzilla.org/docs/).
+This page describes the various fields that are used to annotate and categorize bugs. The documentation here corresponds to bugzilla version 4.4.1 which was the last version we used. You can find the complete documentation on the [bugzilla website](https://www.bugzilla.org/docs/).
 
 ## Status
 
@@ -14,57 +12,69 @@ The Status field indicates the current state of a bug. Only certain status trans
 
 ### UNCONFIRMED
 
-This bug has recently been added to the database. Nobody has confirmed that this bug is valid. Users who have the "canconfirm" permission set may confirm this bug, changing its state to CONFIRMED. Or, it may be directly resolved and marked RESOLVED.
+This bug has recently been added to the database. Nobody has confirmed that this bug is valid. Users who have the "canconfirm" permission set may confirm this bug, changing its state to CONFIRMED. Or, it may be directly resolved and marked RESOLVED. See the [unconfirmed bugs](/status/unconfirmed).
 
 ### CONFIRMED
 
-This bug is valid and has recently been filed. Bugs in this state become IN_PROGRESS when somebody is working on them, or become resolved and marked RESOLVED.
+This bug is valid and has recently been filed. Bugs in this state become IN_PROGRESS when somebody is working on them, or become resolved and marked RESOLVED. See the [confirmed bugs](/status/confirmed).
+
+### ASSIGNED
+
+This bug has been assigned to a person, but is not yet resolved. See the [assigned bugs](/status/assigned).
 
 ### IN_PROGRESS
 
-This bug is not yet resolved, but is assigned to the proper person who is working on the bug. From here, bugs can be given to another person and become CONFIRMED, or resolved and become RESOLVED.
+This bug is not yet resolved, but is assigned to the proper person who is working on the bug. From here, bugs can be given to another person and become CONFIRMED, or resolved and become RESOLVED. See the [in progress bugs](/status/in_progress).
+
+### REOPENED
+
+This bug was resolved before, but has been opened again because the resolution turned out to be incorrect or incomplete. See the [reopened bugs](/status/reopened).
 
 ### RESOLVED
 
-A resolution has been performed, and it is awaiting verification by QA. From here bugs are either reopened and given some open status, or are verified by QA and marked VERIFIED.
+A resolution has been performed, and it is awaiting verification by QA. From here bugs are either reopened and given some open status, or are verified by QA and marked VERIFIED. See the [resolved bugs](/status/resolved).
 
 ### VERIFIED
 
-QA has looked at the bug and the resolution and agrees that the appropriate resolution has been taken. This is the final status for bugs.
+QA has looked at the bug and the resolution and agrees that the appropriate resolution has been taken. This is the final status for bugs. See the [verified bugs](/status/verified).
 
 ## Resolution
 
 The Resolution field indicates what happened to this bug.
 
-Bugs that have the status UNCONFIRMED, CONFIRMED or IN_PROGRESS do not have a resolution yet.
+Bugs that have the status UNCONFIRMED, CONFIRMED, ASSIGNED, IN_PROGRESS or REOPENED do not have a resolution yet.
 
 Bugs that have the status RESOLVED or VERIFIED have one of the following resolutions.
 
 ### FIXED
 
-A fix for this bug is checked into the tree and tested.
+A fix for this bug is checked into the tree and tested. See the [fixed bugs](/resolution/fixed).
 
 ### INVALID
 
-The problem described is not a bug.
+The problem described is not a bug. See the [invalid bugs](/resolution/invalid).
 
 ### WONTFIX
 
-The problem described is a bug which will never be fixed.
+The problem described is a bug which will never be fixed. See the [won't fix bugs](/resolution/wontfix).
 
 ### DUPLICATE
 
-The problem is a duplicate of an existing bug. When a bug is marked as a DUPLICATE, you will see which bug it is a duplicate of, next to the resolution.
+The problem is a duplicate of an existing bug. When a bug is marked as a DUPLICATE, you will see which bug it is a duplicate of, next to the resolution. See the [duplicate bugs](/resolution/duplicate).
 
 ### WORKSFORME
 
-All attempts at reproducing this bug were futile, and reading the code produces no clues as to why the described behavior would occur. If more information appears later, the bug can be reopened.
+All attempts at reproducing this bug were futile, and reading the code produces no clues as to why the described behavior would occur. If more information appears later, the bug can be reopened. See the [works for me bugs](/resolution/worksforme).
+
+### MOVED
+
+The follow-up of this bug has been moved elsewhere, for example to another bug. See the [moved bugs](/resolution/moved).
 
 ## Other Fields
 
-### %Complete
+### Percentage Complete
 
-How close to 100% done this bug is, by comparing its Hours Worked to its Orig. Est..
+How close to 100% done this bug is, by comparing its Hours Worked to its Original Estimate.
 
 ### Alias
 
@@ -138,7 +148,7 @@ The importance of a bug is described as the combination of its Priority and Seve
 
 You can add keywords from a defined list to bugs, in order to easily identify and group them.
 
-### Orig. Est.
+### Original Estimate
 
 The amount of time that has been estimated it will take to resolve this bug.
 
