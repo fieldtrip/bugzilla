@@ -1,0 +1,5 @@
+---
+title: Moved
+---
+
+{% include resolution %}
